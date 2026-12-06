@@ -39,6 +39,11 @@
   .tile span { display:block; font-size:42px; }
   .say { background:var(--warm); border-radius:16px; padding:18px; font-size:28px; font-weight:600; min-height:70px; margin-bottom:24px; }
   h3 { font-size:20px; margin:8px 0 12px; color:var(--muted); }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px;margin-bottom:12px}
+  .chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-size:24px;font-family:inherit;cursor:pointer}
+  .say{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+  .say .chip{background:var(--soft);border-color:var(--accent)}
+  .pics{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
@@ -76,6 +81,10 @@ function home(){$('#app').innerHTML=`<h2>Wat gaan we doen?</h2><p class="sub">Ki
 <button onclick="g1()"><span class="ic">🖼️</span><span>Welk woord past?<small>Kijk naar het plaatje en kies het woord</small></span></button>
 <button onclick="g2()"><span class="ic">📖</span><span>Lees en zeg na<small>Luister, lees en zeg de zin hardop</small></span></button>
 <button onclick="g3()"><span class="ic">💬</span><span>Ik vertel het<small>Zeg hoe je je voelt en wat je wilt</small></span></button>
+<button onclick="g4()"><span class="ic">🔎</span><span>Plaatje en zin<small>Welke zin hoort bij het plaatje?</small></span></button>
+<button onclick="g5()"><span class="ic">💭</span><span>Zin en plaatje<small>Welk plaatje hoort bij de zin?</small></span></button>
+<button onclick="g6()"><span class="ic">🧩</span><span>Maak de zin<small>Zet de woorden in de goede volgorde</small></span></button>
+<button onclick="g7()"><span class="ic">🪜</span><span>Bouw de zin stap voor stap<small>Hij of zij? Wie? Wat doet hij of zij?</small></span></button>
 </div>`}
 function done(){$('#app').innerHTML=`<div class="big">🌟</div><h2>Klaar! Goed gedaan.</h2><p class="sub">Je mag nog een keer of iets anders kiezen.</p><button class="act" onclick="home()">Terug naar het menu</button>`}
 /* 1: woord kiezen */
@@ -94,6 +103,66 @@ function g3(){const t=(a,p)=>a.map(([e,w])=>`<button class="tile" onclick="speak
 $('#app').innerHTML=`<button class="back" onclick="home()">← Terug</button><div class="say" id="say">Tik op een plaatje</div>
 <h3>Ik voel me…</h3><div class="grid">${t(FEEL,'Ik voel me')}</div><h3>Ik wil…</h3><div class="grid">${t(WANT,'Ik wil')}</div>`}
 function speak(t){$('#say').textContent=t;say(t)}
+
+/* zinnen begrijpen en bouwen. p = emoji of pad naar eigen plaatje, bijv. 'img/meisje-school.png' */
+const SC=[
+{p:'img/meisje-school.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'naar school'},
+{p:'img/jongen-fiets.svg',who:'De jongen',pn:'hij',v:'fietst',r:''},
+{p:'img/meisje-melk.svg',who:'Het meisje',pn:'zij',v:'drinkt',r:'melk'},
+{p:'img/jongen-appel.svg',who:'De jongen',pn:'hij',v:'eet',r:'een appel'},
+{p:'img/meisje-boek.svg',who:'Het meisje',pn:'zij',v:'leest',r:'een boek'},
+{p:'img/jongen-bal.svg',who:'De jongen',pn:'hij',v:'speelt',r:'met de bal'},
+{p:'img/hond-rent.svg',who:'De hond',pn:'',v:'rent',r:''},
+{p:'img/kat-slaapt.svg',who:'De kat',pn:'',v:'slaapt',r:''},
+{p:'img/vogel-boom.svg',who:'De vogel',pn:'',v:'zit',r:'in de boom'},
+{p:'img/meisje-schildert.svg',who:'Het meisje',pn:'zij',v:'schildert',r:''},
+{p:'img/meisje-tanden.svg',who:'Het meisje',pn:'zij',v:'poetst',r:'haar tanden'},
+{p:'img/jongen-jas.svg',who:'De jongen',pn:'hij',v:'hangt',r:'zijn jas op'},
+{p:'img/meisje-tafel.svg',who:'Het meisje',pn:'zij',v:'dekt',r:'de tafel'},
+{p:'img/jongen-handen.svg',who:'De jongen',pn:'hij',v:'wast',r:'zijn handen'},
+{p:'img/meisje-brood.svg',who:'Het meisje',pn:'zij',v:'eet',r:'een boterham'},
+{p:'img/jongen-slaapt.svg',who:'De jongen',pn:'hij',v:'slaapt',r:''},
+{p:'img/meisje-paraplu.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'met een paraplu'},
+{p:'img/meisje-plant.svg',who:'Het meisje',pn:'zij',v:'geeft',r:'de plant water'},
+{p:'img/jongen-tv.svg',who:'De jongen',pn:'hij',v:'kijkt',r:'televisie'},
+{p:'img/hond-drinkt.svg',who:'De hond',pn:'',v:'drinkt',r:'water'}];
+const sent=s=>`${s.who} ${s.v}${s.r?' '+s.r:''}.`;
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const pic=s=>/\.(png|jpe?g|webp|svg)$/i.test(s.p)?`<img src="${s.p}" alt="" style="max-height:170px;max-width:100%;border-radius:12px">`:s.p;
+const o3=(all,c)=>shuffle([c,...shuffle([...new Set(all)].filter(x=>x!==c)).slice(0,2)]);
+const hd=()=>`<button class="back" onclick="home()">← Terug</button><p class="prog">${qi+1} van ${q.length}</p>`;
+let NX=null,W=[],O=[],PL=[],LOCK=false,D=null;
+function ans(b,ok){if(ok){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo!<br><button class="next" onclick="qi++;NX()">Volgende →</button>'}else{b.disabled=true;b.classList.add('no');$('#fb').textContent='Bijna! Kijk nog eens goed naar het plaatje.'}}
+/* 4: plaatje -> zin */
+function g4(){q=shuffle(SC).slice(0,6);qi=0;NX=g4n;g4n()}
+function g4n(){if(qi>=q.length)return done();const c=q[qi],o=o3(SC.map(sent),sent(c));
+$('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Welke zin hoort bij het plaatje?</p><div class="opts">${o.map(x=>`<button class="opt" onclick="ans(this,${x===sent(c)})">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
+/* 5: zin -> plaatje */
+function g5(){q=shuffle(SC).slice(0,6);qi=0;NX=g5n;g5n()}
+function g5n(){if(qi>=q.length)return done();const c=q[qi],o=shuffle([c,...shuffle(SC.filter(x=>x!==c)).slice(0,2)]);
+$('#app').innerHTML=`${hd()}<p class="sentence">${sent(c)}</p><button class="act alt" onclick="say(sent(q[qi]))">🔊 Luister</button><p class="sub">Welk plaatje hoort bij de zin?</p><div class="opts pics">${o.map(x=>`<button class="opt" style="font-size:52px" onclick="ans(this,${x===c})">${pic(x)}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
+/* 6: zin maken (volgorde) */
+function g6(){q=shuffle(SC).slice(0,5);qi=0;g6n()}
+function g6n(){if(qi>=q.length)return done();W=sent(q[qi]).replace('.','').split(' ');O=shuffle(W.map((w,i)=>i));PL=[];LOCK=false;d6()}
+function d6(){const c=q[qi];
+$('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Zet de woorden in de goede volgorde.</p><div class="say" id="line">${PL.map(i=>`<button class="chip" onclick="rm(${i})">${W[i]}</button>`).join('')||'…'}${PL.length===W.length?'<b>.</b>':''}</div><div class="chips">${O.filter(i=>!PL.includes(i)).map(i=>`<button class="chip" onclick="add(${i})">${W[i]}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+if(PL.length===W.length)chk()}
+function add(i){if(LOCK)return;PL.push(i);d6()}
+function rm(i){if(LOCK)return;PL=PL.filter(x=>x!==i);d6()}
+function chk(){if(PL.map(i=>W[i]).join(' ')===W.join(' ')){LOCK=true;say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
+/* 7: stap voor stap */
+function g7(){q=shuffle(SC).slice(0,5);qi=0;g7n()}
+function g7n(){if(qi>=q.length)return done();const s=q[qi];D={s,got:[],i:0,st:[]};
+if(s.pn)D.st.push(['Is het een hij of een zij?',['hij','zij'],s.pn,0]);
+D.st.push(['Wie of wat is het?',o3(SC.map(x=>x.who),s.who),s.who,1]);
+D.st.push(['Wat gebeurt er?',o3(SC.map(x=>x.v),s.v),s.v,1]);
+if(s.r)D.st.push(['Waar of wat?',o3(SC.map(x=>x.r).filter(Boolean),s.r),s.r,1]);
+d7()}
+function d7(){const s=D.s,st=D.st[D.i];let h=`${hd()}<div class="big">${pic(s)}</div>`;
+if(st)h+=`<div class="say">${D.got.join(' ')||'…'}</div><p class="sub">${st[0]}</p><div class="opts">${st[1].map(x=>`<button class="opt" onclick="pk7(this,'${x}')">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+else h+=`<div class="say">${sent(s)}</div>${s.pn?`<p class="sub">Met ${s.pn}: <b>${cap(s.pn)} ${s.v}${s.r?' '+s.r:''}.</b></p>`:''}<p class="fb">Goed zo!<br><button class="next" onclick="qi++;g7n()">Volgende →</button></p>`;
+$('#app').innerHTML=h}
+function pk7(b,x){const st=D.st[D.i];if(x===st[2]){if(st[3])D.got.push(x);D.i++;if(D.i>=D.st.length){addStar();const s=D.s;say(sent(s)+(s.pn?' '+cap(s.pn)+' '+s.v+(s.r?' '+s.r:'')+'.':''))}d7()}else{b.disabled=true;b.classList.add('no');$('#fb').textContent='Bijna! Kijk nog eens naar het plaatje.'}}
 $('#stars').textContent='⭐ '+stars;
 pickVoice();
 home();
