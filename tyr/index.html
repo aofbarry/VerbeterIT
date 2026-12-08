@@ -5,62 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Train Your Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1f2a24; --muted:#6b7a72; --bg:#f4f7f3; --card:#fff; --accent:#1a6b4a; --soft:#e3f5ed; --warm:#fff4e0; --line:#d9e3dc; }
+  :root { --ink:#1f2a24; --muted:#6b7a72; --bg:#f4f7f3; --card:#fff; --accent:#1a6b4a; --soft:#e3f5ed; --warm:#fff4e0; --line:#d9e3dc; --lv:#1a6b4a; --lvsoft:#e3f5ed; }
+  body.l1 { --lv:#3f8f4f; --lvsoft:#e4f4e4; }
+  body.l2 { --lv:#3a78c2; --lvsoft:#e3eefa; }
+  body.l3 { --lv:#b7841a; --lvsoft:#fdf2d8; }
+  body.l4 { --lv:#c8651b; --lvsoft:#fde8d6; }
+  body.l5 { --lv:#7d4aa0; --lvsoft:#f0e6f7; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.5; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--card); border-bottom:1px solid var(--line); }
-  header h1 { font-size:22px; color:var(--accent); }
+  body { font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.5; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:22px; color:var(--accent); font-weight:800; }
   header a { color:var(--muted); font-size:15px; text-decoration:none; }
-  .tools { display:flex; gap:10px; align-items:center; font-size:18px; }
-  .tools button { background:var(--soft); border:none; border-radius:10px; padding:8px 12px; font-size:18px; cursor:pointer; }
-  main { max-width:640px; margin:0 auto; padding:24px 16px 60px; text-align:center; }
-  h2 { font-size:26px; margin-bottom:6px; }
-  .sub { color:var(--muted); font-size:17px; margin-bottom:24px; }
+  .tools { display:flex; gap:10px; align-items:center; font-size:18px; flex-wrap:wrap; justify-content:flex-end; }
+  .tools button { background:var(--soft); border:none; border-radius:10px; padding:8px 12px; font-size:18px; cursor:pointer; font-family:inherit; }
+  .badge { background:var(--lvsoft)!important; color:var(--lv); font-weight:800; }
+  main { max-width:680px; margin:0 auto; padding:24px 16px 60px; text-align:center; }
+  h2 { font-size:28px; margin-bottom:6px; font-weight:800; }
+  .sub { color:var(--muted); font-size:18px; margin-bottom:24px; }
+  button { font-family:inherit; }
   .menu { display:grid; gap:14px; }
-  .menu button, .opt, .act, .next, .back { font-family:inherit; cursor:pointer; }
-  .menu button { background:var(--card); border:2px solid var(--line); border-radius:18px; padding:22px; font-size:22px; text-align:left; display:flex; gap:16px; align-items:center; }
-  .menu button:hover, .opt:hover, .tile:hover { border-color:var(--accent); }
-  .menu .ic { font-size:40px; }
-  .menu small { display:block; font-size:16px; color:var(--muted); }
+  .menu button, .opt, .act, .next, .back, .lvl { cursor:pointer; }
+  .menu button { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:16px 18px; font-size:22px; font-weight:700; text-align:left; display:flex; gap:16px; align-items:center; box-shadow:0 2px 0 var(--line); transition:transform .1s, border-color .1s; }
+  .menu button:hover, .opt:hover, .tile:hover, .lvl:hover { border-color:var(--lv); }
+  .menu button:active, .lvl:active { transform:translateY(2px); box-shadow:none; }
+  .menu .ic { font-size:34px; width:60px; height:60px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--lvsoft); border-radius:16px; }
+  .menu small { display:block; font-size:16px; font-weight:500; color:var(--muted); }
+  .levels { display:grid; gap:14px; }
+  .lvl { display:flex; align-items:center; gap:16px; text-align:left; background:var(--card); border:3px solid var(--line); border-radius:22px; padding:16px 20px; box-shadow:0 3px 0 var(--line); }
+  .lvl .num { width:64px; height:64px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:#fff; }
+  .lvl b { display:block; font-size:24px; }
+  .lvl small { display:block; font-size:16px; color:var(--muted); }
+  .lvl .dots { margin-left:auto; font-size:16px; letter-spacing:2px; white-space:nowrap; }
+  .lvl.cur { border-color:var(--ink); }
   .back { background:none; border:none; color:var(--muted); font-size:17px; margin-bottom:12px; display:block; }
-  .prog { color:var(--muted); font-size:16px; }
-  .big { font-size:110px; margin:16px 0; line-height:1.1; }
-  .sentence { font-size:34px; font-weight:600; margin:28px 0; line-height:1.4; }
+  .prog { display:flex; gap:8px; justify-content:center; margin-bottom:8px; }
+  .prog i { width:14px; height:14px; border-radius:50%; background:var(--line); }
+  .prog i.d { background:var(--lv); }
+  .prog i.c { background:var(--lv); outline:3px solid var(--lvsoft); transform:scale(1.25); }
+  .big { font-size:110px; margin:12px 0; line-height:1.1; }
+  .big img { border:3px solid var(--card); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .sentence { font-size:32px; font-weight:800; margin:24px 0; line-height:1.4; }
+  .gap { display:inline-block; min-width:90px; border-bottom:4px solid var(--lv); color:var(--lv); }
   .opts { display:grid; gap:12px; }
-  .opt { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:16px; font-size:26px; min-height:64px; }
+  .opt { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:14px; font-size:24px; font-weight:700; min-height:64px; box-shadow:0 2px 0 var(--line); }
   .opt.ok { background:var(--soft); border-color:var(--accent); }
   .opt.no { opacity:.4; }
-  .fb { min-height:56px; margin-top:18px; font-size:22px; color:var(--accent); }
-  .next, .act { background:var(--accent); color:#fff; border:none; border-radius:14px; padding:14px 24px; font-size:20px; margin:6px; }
+  .fb { min-height:56px; margin-top:18px; font-size:22px; color:var(--accent); font-weight:700; }
+  .next, .act { background:var(--accent); color:#fff; border:none; border-radius:14px; padding:14px 24px; font-size:20px; font-weight:700; margin:6px; }
   .act.alt { background:var(--soft); color:var(--accent); }
   .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:24px; }
-  .tile { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:16px 8px; font-size:20px; font-family:inherit; cursor:pointer; min-height:110px; }
+  .tile { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:16px 8px; font-size:20px; font-weight:700; cursor:pointer; min-height:110px; }
   .tile span { display:block; font-size:42px; }
-  .say { background:var(--warm); border-radius:16px; padding:18px; font-size:28px; font-weight:600; min-height:70px; margin-bottom:24px; }
+  .say { background:var(--warm); border-radius:16px; padding:18px; font-size:28px; font-weight:800; min-height:70px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
   h3 { font-size:20px; margin:8px 0 12px; color:var(--muted); }
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px;margin-bottom:12px}
-  .chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-size:24px;font-family:inherit;cursor:pointer}
-  .say{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-  .say .chip{background:var(--soft);border-color:var(--accent)}
-  .pics{grid-template-columns:repeat(3,1fr)}
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; min-height:60px; margin-bottom:12px; }
+  .chip { background:var(--card); border:2px solid var(--line); border-radius:12px; padding:10px 16px; font-size:24px; font-weight:700; cursor:pointer; }
+  .say .chip { background:var(--soft); border-color:var(--accent); }
+  .pics { grid-template-columns:repeat(3,1fr); }
+  .lvbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .lvbar span { background:var(--lvsoft); color:var(--lv); font-weight:800; border-radius:999px; padding:6px 16px; font-size:18px; }
+  .lvbar button { background:none; border:none; color:var(--muted); font-size:17px; cursor:pointer; text-decoration:underline; }
+  @media (max-width:480px) { .lvl .dots { display:none; } .pics { grid-template-columns:1fr 1fr 1fr; gap:8px; } .pics .opt { padding:6px; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
 </style>
 </head>
 <body>
 <header>
   <div><h1>Train Your Brain</h1><a href="../">← verbeterit.nl</a></div>
-  <div class="tools"><select id="vsel" onchange="setVoice(this.value)" aria-label="Kies een stem" style="display:none;max-width:150px;font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--line)"></select><span id="stars">⭐ 0</span><button id="snd" onclick="toggleSound()" aria-label="Geluid aan of uit">🔊</button></div>
+  <div class="tools"><select id="vsel" onchange="setVoice(this.value)" aria-label="Kies een stem" style="display:none;max-width:150px;font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--line)"></select><button id="lvb" class="badge" onclick="levels()" style="display:none" aria-label="Kies een ander niveau"></button><span id="stars">⭐ 0</span><button id="snd" onclick="toggleSound()" aria-label="Geluid aan of uit">🔊</button></div>
 </header>
 <p id="vhint" style="display:none;background:#fff4e0;padding:12px 16px;font-size:15px;text-align:center">Er is geen Nederlandse stem gevonden op dit apparaat. iPhone/iPad: Instellingen → Toegankelijkheid → Gesproken content → Stemmen → Nederlands. Mac: Systeeminstellingen → Toegankelijkheid → Gesproken content → Systeemstem → Beheer stemmen.</p>
 <main id="app"></main>
 
 <script>
-const WORDS=[{e:'🍎',w:'appel'},{e:'🐶',w:'hond'},{e:'🐱',w:'kat'},{e:'🏠',w:'huis'},{e:'🌳',w:'boom'},{e:'☀️',w:'zon'},{e:'🚲',w:'fiets'},{e:'🍞',w:'brood'},{e:'🐟',w:'vis'},{e:'⚽',w:'bal'},{e:'📚',w:'boek'},{e:'🥛',w:'melk'}];
-const SENT=['Ik zie een hond.','De zon is warm.','Ik drink melk.','De kat zit op de bank.','Ik lees een boek.','Wij gaan naar buiten.','Ik vind appels lekker.','De bal is rond.','Mag ik een glas water?','Ik wil graag spelen.'];
+/* niveaus: 1 = makkelijkst, 5 = moeilijkst. Zinnen worden ingedeeld op aantal woorden: 3 woorden = niveau 1, 4 = 2, 5 = 3, 6 = 4, 7 of meer = 5 */
+const LEVELS=[
+{n:1,ic:'🌱',c:'#3f8f4f',t:'Korte zinnen van 3 woorden'},
+{n:2,ic:'🌿',c:'#3a78c2',t:'Zinnen van 4 woorden'},
+{n:3,ic:'🌳',c:'#b7841a',t:'Zinnen van 5 woorden'},
+{n:4,ic:'⛰️',c:'#c8651b',t:'Zinnen van 6 woorden'},
+{n:5,ic:'🚀',c:'#7d4aa0',t:'Lange zinnen van 7 woorden of meer'}];
+const nw=s=>s.trim().split(/\s+/).length;
+const lvOf=s=>Math.max(1,Math.min(5,nw(s)-2));
+/* woorden per niveau: van korte, bekende woorden naar langere woorden */
+const WORDS=[
+[{e:'🐶',w:'hond'},{e:'🐱',w:'kat'},{e:'🏠',w:'huis'},{e:'🌳',w:'boom'},{e:'☀️',w:'zon'},{e:'⚽',w:'bal'},{e:'🐟',w:'vis'},{e:'🥛',w:'melk'},{e:'📚',w:'boek'},{e:'🛏️',w:'bed'}],
+[{e:'🍎',w:'appel'},{e:'🚲',w:'fiets'},{e:'🍞',w:'brood'},{e:'🐦',w:'vogel'},{e:'🍌',w:'banaan'},{e:'🐴',w:'paard'},{e:'🐸',w:'kikker'},{e:'🌙',w:'maan'},{e:'🚗',w:'auto'},{e:'🍰',w:'taart'}],
+[{e:'🐘',w:'olifant'},{e:'🦋',w:'vlinder'},{e:'☂️',w:'paraplu'},{e:'🍓',w:'aardbei'},{e:'🚂',w:'trein'},{e:'🐢',w:'schildpad'},{e:'🐧',w:'pinguïn'},{e:'🦒',w:'giraf'},{e:'🥕',w:'wortel'},{e:'🧦',w:'sokken'}],
+[{e:'🌈',w:'regenboog'},{e:'🚀',w:'raket'},{e:'🚁',w:'helikopter'},{e:'🍉',w:'watermeloen'},{e:'🍄',w:'paddenstoel'},{e:'🦔',w:'egel'},{e:'🎈',w:'ballon'},{e:'🦁',w:'leeuw'},{e:'🐒',w:'aap'},{e:'🍕',w:'pizza'}],
+[{e:'🚒',w:'brandweerauto'},{e:'🧸',w:'knuffelbeer'},{e:'🎂',w:'verjaardagstaart'},{e:'🦜',w:'papegaai'},{e:'🐙',w:'inktvis'},{e:'🚑',w:'ambulance'},{e:'🌻',w:'zonnebloem'},{e:'🦖',w:'dinosaurus'},{e:'🐞',w:'lieveheersbeestje'},{e:'🚜',w:'tractor'}]];
+/* lees en zeg na: niveau volgt uit het aantal woorden */
+const SENT=['Ik drink melk.','Ik ben blij.','De hond blaft.','Wij gaan eten.','Ik wil spelen.','Mama is lief.','Het regent buiten.',
+'Ik zie een hond.','De zon is warm.','Ik lees een boek.','Wij gaan naar buiten.','Ik vind appels lekker.','De bal is rond.','Ik wil graag spelen.',
+'Mag ik een glas water?','Ik speel met mijn auto.','Papa leest een mooi boek.','De vogel zingt een liedje.','Wij eten samen een appel.','Ik trek mijn jas aan.',
+'De kat zit op de bank.','Ik ga morgen naar het zwembad.','De hond speelt in de tuin.','Mag ik nog een koekje, alsjeblieft?','Ik was mijn handen met zeep.','Wij kijken samen naar een film.',
+'Na school ga ik met mama naar huis.','Ik vind het fijn om buiten te spelen.','Morgen gaan wij met de trein naar oma.','De kinderen spelen samen op het schoolplein.','Als het regent, neem ik mijn paraplu mee.','Ik ga eerst eten en daarna mag ik spelen.'];
 const FEEL=[['😊','blij'],['😢','verdrietig'],['😠','boos'],['😴','moe'],['😨','bang'],['😮','verrast']];
 const WANT=[['🥛','drinken'],['🍎','eten'],['🎮','spelen'],['🤗','een knuffel'],['🚪','even rust'],['🆘','hulp']];
-let stars=0,sound=true,q=[],qi=0;
-try{stars=+localStorage.getItem('tyr-stars')||0}catch(e){}
+let stars=0,sound=true,q=[],qi=0,LVL=0,LAST=0;
+try{stars=+localStorage.getItem('tyr-stars')||0;LAST=+localStorage.getItem('tyr-level')||0}catch(e){}
 const $=s=>document.querySelector(s);
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 let VOICE=null,PREF='';
@@ -76,26 +123,37 @@ if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){if(!sound||!('speechSynthesis' in window))return;pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VOICE?VOICE.lang:'nl-NL';u.rate=.8;if(VOICE)u.voice=VOICE;speechSynthesis.speak(u)}
 function addStar(){stars++;try{localStorage.setItem('tyr-stars',stars)}catch(e){}$('#stars').textContent='⭐ '+stars}
 function toggleSound(){sound=!sound;$('#snd').textContent=sound?'🔊':'🔇';if(!sound&&'speechSynthesis' in window)speechSynthesis.cancel()}
-function home(){$('#app').innerHTML=`<h2>Wat gaan we doen?</h2><p class="sub">Kies zelf. Er is geen tijd en je kunt niets fout doen.</p>
+function setLevel(n){LVL=n;document.body.className=n?'l'+n:'';const b=$('#lvb');b.style.display=n?'':'none';b.textContent='Niveau '+n;window.scrollTo(0,0)}
+
+/* landingspagina: kies een niveau */
+function levels(){setLevel(0);$('#app').innerHTML=`<h2>Kies je niveau</h2><p class="sub">Begin bij niveau 1. Elk niveau is een beetje moeilijker.</p>
+<div class="levels">${LEVELS.map(l=>`<button class="lvl${LAST===l.n?' cur':''}" onclick="go(${l.n})"><span class="num" style="background:${l.c}">${l.n}</span><span><b>${l.ic} Niveau ${l.n}</b><small>${l.t}</small></span><span class="dots" style="color:${l.c}">${'●'.repeat(l.n)}${'○'.repeat(5-l.n)}</span></button>`).join('')}</div>`}
+function go(n){LAST=n;try{localStorage.setItem('tyr-level',n)}catch(e){}setLevel(n);home()}
+function home(){if(!LVL)return levels();const l=LEVELS[LVL-1];window.scrollTo(0,0);$('#app').innerHTML=`<div class="lvbar"><span>${l.ic} Niveau ${LVL}</span><button onclick="levels()">Ander niveau kiezen</button></div>
+<h2>Wat gaan we doen?</h2><p class="sub">Kies zelf. Er is geen tijd en je kunt niets fout doen.</p>
 <div class="menu">
 <button onclick="g1()"><span class="ic">🖼️</span><span>Welk woord past?<small>Kijk naar het plaatje en kies het woord</small></span></button>
 <button onclick="g2()"><span class="ic">📖</span><span>Lees en zeg na<small>Luister, lees en zeg de zin hardop</small></span></button>
 <button onclick="g4()"><span class="ic">🔎</span><span>Plaatje en zin<small>Welke zin hoort bij het plaatje?</small></span></button>
 <button onclick="g5()"><span class="ic">💭</span><span>Zin en plaatje<small>Welk plaatje hoort bij de zin?</small></span></button>
+<button onclick="g8()"><span class="ic">✏️</span><span>Welk woord mist er?<small>Maak de zin compleet</small></span></button>
 <button onclick="g6()"><span class="ic">🧩</span><span>Maak de zin<small>Zet de woorden in de goede volgorde</small></span></button>
 <button onclick="g7()"><span class="ic">🪜</span><span>Bouw de zin stap voor stap<small>Hij of zij? Wie? Wat doet hij of zij?</small></span></button>
 <button onclick="g3()"><span class="ic">💬</span><span>Ik vertel het<small>Zeg hoe je je voelt en wat je wilt</small></span></button>
 </div>`}
-function done(){$('#app').innerHTML=`<div class="big">🌟</div><h2>Klaar! Goed gedaan.</h2><p class="sub">Je mag nog een keer of iets anders kiezen.</p><button class="act" onclick="home()">Terug naar het menu</button>`}
+function done(){$('#app').innerHTML=`<div class="big">🌟</div><h2>Klaar! Goed gedaan.</h2><p class="sub">Je mag nog een keer of iets anders kiezen.</p><button class="act" onclick="home()">Terug naar het menu</button>${LVL<5?`<button class="act alt" onclick="go(${LVL+1})">Probeer niveau ${LVL+1} →</button>`:''}`}
+const dots=()=>`<div class="prog" aria-label="${qi+1} van ${q.length}">${q.map((_,i)=>`<i class="${i<qi?'d':i===qi?'c':''}"></i>`).join('')}</div>`;
+const hd=()=>`<button class="back" onclick="home()">← Terug</button>${dots()}`;
 /* 1: woord kiezen */
-function g1(){q=shuffle(WORDS).slice(0,8);qi=0;g1n()}
-function g1n(){if(qi>=q.length)return done();const c=q[qi];const o=shuffle([c,...shuffle(WORDS.filter(x=>x!==c)).slice(0,2)]);
-$('#app').innerHTML=`<button class="back" onclick="home()">← Terug</button><p class="prog">${qi+1} van ${q.length}</p><div class="big">${c.e}</div><div class="opts">${o.map(x=>`<button class="opt" onclick="pick(this,'${x.w}','${c.w}')">${x.w}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
+let WP=[];
+function g1(){WP=WORDS[LVL-1];q=shuffle(WP).slice(0,8);qi=0;g1n()}
+function g1n(){if(qi>=q.length)return done();const c=q[qi];const o=shuffle([c,...shuffle(WP.filter(x=>x!==c)).slice(0,LVL===1?1:LVL===5?3:2)]);
+$('#app').innerHTML=`${hd()}<div class="big">${c.e}</div><div class="opts">${o.map(x=>`<button class="opt" onclick="pick(this,'${x.w}','${c.w}')">${x.w}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
 function pick(b,w,c){if(w===c){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);say(c);addStar();$('#fb').innerHTML=`Goed zo! Zeg het woord: <b>${c}</b><br><button class="next" onclick="qi++;g1n()">Volgende →</button>`}else{b.disabled=true;b.classList.add('no');$('#fb').textContent='Bijna! Probeer het nog eens.'}}
 /* 2: lezen en nazeggen */
-function g2(){q=shuffle(SENT).slice(0,6);qi=0;g2n()}
+function g2(){q=shuffle(SENT.filter(s=>lvOf(s)===LVL)).slice(0,6);qi=0;g2n()}
 function g2n(){if(qi>=q.length)return done();const s=q[qi];
-$('#app').innerHTML=`<button class="back" onclick="home()">← Terug</button><p class="prog">${qi+1} van ${q.length}</p><p class="sentence">${s}</p>
+$('#app').innerHTML=`${hd()}<p class="sentence">${s}</p>
 <button class="act alt" onclick="say(q[qi])">🔊 Luister</button><button class="act" onclick="said()">✔ Ik heb het gezegd</button><p class="fb" id="fb"></p>`}
 function said(){addStar();$('#fb').innerHTML=`Mooi gezegd!<br><button class="next" onclick="qi++;g2n()">Volgende →</button>`}
 /* 3: communicatiebord */
@@ -104,68 +162,97 @@ $('#app').innerHTML=`<button class="back" onclick="home()">← Terug</button><di
 <h3>Ik voel me…</h3><div class="grid">${t(FEEL,'Ik voel me')}</div><h3>Ik wil…</h3><div class="grid">${t(WANT,'Ik wil')}</div>`}
 function speak(t){$('#say').textContent=t;say(t)}
 
-/* zinnen begrijpen en bouwen. p = emoji of pad naar eigen plaatje, bijv. 'img/meisje-school.png' */
+/* zinnen begrijpen en bouwen. p = emoji of pad naar eigen plaatje, bijv. 'img/meisje-school.png'. ra = andere goede woordvolgordes voor 'Maak de zin'. Het niveau volgt uit het aantal woorden van de zin. */
 const SC=[
-{p:'img/meisje-school.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'naar school'},
+/* niveau 1: 3 woorden */
 {p:'img/jongen-fiets.svg',who:'De jongen',pn:'hij',v:'fietst',r:''},
-{p:'img/meisje-melk.svg',who:'Het meisje',pn:'zij',v:'drinkt',r:'melk'},
-{p:'img/jongen-appel.svg',who:'De jongen',pn:'hij',v:'eet',r:'een appel'},
-{p:'img/meisje-boek.svg',who:'Het meisje',pn:'zij',v:'leest',r:'een boek'},
-{p:'img/jongen-bal.svg',who:'De jongen',pn:'hij',v:'speelt',r:'met de bal'},
 {p:'img/hond-rent.svg',who:'De hond',pn:'',v:'rent',r:''},
 {p:'img/kat-slaapt.svg',who:'De kat',pn:'',v:'slaapt',r:''},
-{p:'img/vogel-boom.svg',who:'De vogel',pn:'',v:'zit',r:'in de boom'},
 {p:'img/meisje-schildert.svg',who:'Het meisje',pn:'zij',v:'schildert',r:''},
+{p:'img/jongen-slaapt.svg',who:'De jongen',pn:'hij',v:'slaapt',r:''},
+{p:'img/vis-zwemt.svg',who:'De vis',pn:'',v:'zwemt',r:''},
+{p:'img/meisje-danst.svg',who:'Het meisje',pn:'zij',v:'danst',r:''},
+{p:'img/zon-schijnt.svg',who:'De zon',pn:'',v:'schijnt',r:''},
+/* niveau 2: 4 woorden */
+{p:'img/meisje-melk.svg',who:'Het meisje',pn:'zij',v:'drinkt',r:'melk'},
+{p:'img/jongen-tv.svg',who:'De jongen',pn:'hij',v:'kijkt',r:'televisie'},
+{p:'img/hond-drinkt.svg',who:'De hond',pn:'',v:'drinkt',r:'water'},
+{p:'img/kat-melk.svg',who:'De kat',pn:'',v:'drinkt',r:'melk'},
+{p:'img/meisje-ijs.svg',who:'Het meisje',pn:'zij',v:'eet',r:'ijs'},
+{p:'img/jongen-pannenkoek.svg',who:'De jongen',pn:'hij',v:'bakt',r:'pannenkoeken'},
+/* niveau 3: 5 woorden */
+{p:'img/meisje-school.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'naar school'},
+{p:'img/jongen-appel.svg',who:'De jongen',pn:'hij',v:'eet',r:'een appel'},
+{p:'img/meisje-boek.svg',who:'Het meisje',pn:'zij',v:'leest',r:'een boek'},
 {p:'img/meisje-tanden.svg',who:'Het meisje',pn:'zij',v:'poetst',r:'haar tanden'},
-{p:'img/jongen-jas.svg',who:'De jongen',pn:'hij',v:'hangt',r:'zijn jas op'},
 {p:'img/meisje-tafel.svg',who:'Het meisje',pn:'zij',v:'dekt',r:'de tafel'},
 {p:'img/jongen-handen.svg',who:'De jongen',pn:'hij',v:'wast',r:'zijn handen'},
 {p:'img/meisje-brood.svg',who:'Het meisje',pn:'zij',v:'eet',r:'een boterham'},
-{p:'img/jongen-slaapt.svg',who:'De jongen',pn:'hij',v:'slaapt',r:''},
+/* niveau 4: 6 woorden */
+{p:'img/jongen-bal.svg',who:'De jongen',pn:'hij',v:'speelt',r:'met de bal'},
+{p:'img/vogel-boom.svg',who:'De vogel',pn:'',v:'zit',r:'in de boom'},
+{p:'img/jongen-jas.svg',who:'De jongen',pn:'hij',v:'hangt',r:'zijn jas op'},
 {p:'img/meisje-paraplu.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'met een paraplu'},
 {p:'img/meisje-plant.svg',who:'Het meisje',pn:'zij',v:'geeft',r:'de plant water'},
-{p:'img/jongen-tv.svg',who:'De jongen',pn:'hij',v:'kijkt',r:'televisie'},
-{p:'img/hond-drinkt.svg',who:'De hond',pn:'',v:'drinkt',r:'water'}];
+{p:'img/meisje-schommel.svg',who:'Het meisje',pn:'zij',v:'zit',r:'op de schommel'},
+/* niveau 5: 7 woorden of meer */
+{p:'img/jongen-blokken.svg',who:'De jongen',pn:'hij',v:'bouwt',r:'een toren van blokken'},
+{p:'img/kat-wol.svg',who:'De kat',pn:'',v:'speelt',r:'met een bol wol'},
+{p:'img/meisje-hond-park.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'met de hond in het park',ra:['in het park met de hond']},
+{p:'img/jongen-plas.svg',who:'De jongen',pn:'hij',v:'springt',r:'in een plas water'},
+{p:'img/meisje-taart.svg',who:'Het meisje',pn:'zij',v:'blaast',r:'de kaarsjes op de taart uit',ra:['op de taart de kaarsjes uit']},
+{p:'img/jongen-zandkasteel.svg',who:'De jongen',pn:'hij',v:'bouwt',r:'een zandkasteel op het strand',ra:['op het strand een zandkasteel']}];
 const sent=s=>`${s.who} ${s.v}${s.r?' '+s.r:''}.`;
+SC.forEach(s=>s.lv=lvOf(sent(s)));
+const pool=()=>SC.filter(s=>s.lv===LVL);
 const cap=t=>t[0].toUpperCase()+t.slice(1);
-const pic=s=>/\.(png|jpe?g|webp|svg)$/i.test(s.p)?`<img src="${s.p}" alt="" style="max-height:170px;max-width:100%;border-radius:12px">`:s.p;
-const o3=(all,c)=>shuffle([c,...shuffle([...new Set(all)].filter(x=>x!==c)).slice(0,2)]);
-const hd=()=>`<button class="back" onclick="home()">← Terug</button><p class="prog">${qi+1} van ${q.length}</p>`;
+const pic=s=>/\.(png|jpe?g|webp|svg)$/i.test(s.p)?`<img src="${s.p}" alt="" style="max-height:190px;max-width:100%;border-radius:14px">`:s.p;
+/* 3 keuzes: eerst uit het eigen niveau, aangevuld met andere niveaus als er te weinig zijn */
+const o3=(own,all,c)=>{const u=a=>[...new Set(a)].filter(x=>x!==c);let d=shuffle(u(own)).slice(0,2);if(d.length<2)d=d.concat(shuffle(u(all).filter(x=>!d.includes(x))).slice(0,2-d.length));return shuffle([c,...d])};
 let NX=null,W=[],O=[],PL=[],LOCK=false,D=null;
 function ans(b,ok){if(ok){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo!<br><button class="next" onclick="qi++;NX()">Volgende →</button>'}else{b.disabled=true;b.classList.add('no');$('#fb').textContent='Bijna! Kijk nog eens goed naar het plaatje.'}}
 /* 4: plaatje -> zin */
-function g4(){q=shuffle(SC).slice(0,6);qi=0;NX=g4n;g4n()}
-function g4n(){if(qi>=q.length)return done();const c=q[qi],o=o3(SC.map(sent),sent(c));
+function g4(){q=shuffle(pool()).slice(0,6);qi=0;NX=g4n;g4n()}
+function g4n(){if(qi>=q.length)return done();const c=q[qi],o=o3(pool().map(sent),SC.map(sent),sent(c));
 $('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Welke zin hoort bij het plaatje?</p><div class="opts">${o.map(x=>`<button class="opt" onclick="ans(this,${x===sent(c)})">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
 /* 5: zin -> plaatje */
-function g5(){q=shuffle(SC).slice(0,6);qi=0;NX=g5n;g5n()}
-function g5n(){if(qi>=q.length)return done();const c=q[qi],o=shuffle([c,...shuffle(SC.filter(x=>x!==c)).slice(0,2)]);
+function g5(){q=shuffle(pool()).slice(0,6);qi=0;NX=g5n;g5n()}
+function g5n(){if(qi>=q.length)return done();const c=q[qi],o=o3(pool(),SC,c);
 $('#app').innerHTML=`${hd()}<p class="sentence">${sent(c)}</p><button class="act alt" onclick="say(sent(q[qi]))">🔊 Luister</button><p class="sub">Welk plaatje hoort bij de zin?</p><div class="opts pics">${o.map(x=>`<button class="opt" style="font-size:52px" onclick="ans(this,${x===c})">${pic(x)}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
 /* 6: zin maken (volgorde) */
-function g6(){q=shuffle(SC).slice(0,5);qi=0;g6n()}
+function g6(){q=shuffle(pool()).slice(0,5);qi=0;g6n()}
 function g6n(){if(qi>=q.length)return done();W=sent(q[qi]).replace('.','').split(' ');O=shuffle(W.map((w,i)=>i));PL=[];LOCK=false;d6()}
 function d6(){const c=q[qi];
 $('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Zet de woorden in de goede volgorde.</p><div class="say" id="line">${PL.map(i=>`<button class="chip" onclick="rm(${i})">${W[i]}</button>`).join('')||'…'}${PL.length===W.length?'<b>.</b>':''}</div><div class="chips">${O.filter(i=>!PL.includes(i)).map(i=>`<button class="chip" onclick="add(${i})">${W[i]}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
 if(PL.length===W.length)chk()}
 function add(i){if(LOCK)return;PL.push(i);d6()}
 function rm(i){if(LOCK)return;PL=PL.filter(x=>x!==i);d6()}
-function chk(){if(PL.map(i=>W[i]).join(' ')===W.join(' ')){LOCK=true;say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
+function chk(){const s=q[qi];if([s.r,...(s.ra||[])].map(r=>`${s.who} ${s.v}${r?' '+r:''}`).includes(PL.map(i=>W[i]).join(' '))){LOCK=true;say(PL.map(i=>W[i]).join(' ')+'.');addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
 /* 7: stap voor stap */
-function g7(){q=shuffle(SC).slice(0,5);qi=0;g7n()}
-function g7n(){if(qi>=q.length)return done();const s=q[qi];D={s,got:[],i:0,st:[]};
+function g7(){q=shuffle(pool()).slice(0,5);qi=0;g7n()}
+function g7n(){if(qi>=q.length)return done();const s=q[qi],P=pool();D={s,got:[],i:0,st:[]};
 if(s.pn)D.st.push(['Is het een hij of een zij?',['hij','zij'],s.pn,0]);
-D.st.push(['Wie of wat is het?',o3(SC.map(x=>x.who),s.who),s.who,1]);
-D.st.push(['Wat gebeurt er?',o3(SC.map(x=>x.v),s.v),s.v,1]);
-if(s.r)D.st.push(['Waar of wat?',o3(SC.map(x=>x.r).filter(Boolean),s.r),s.r,1]);
+D.st.push(['Wie of wat is het?',o3(P.map(x=>x.who),SC.map(x=>x.who),s.who),s.who,1]);
+D.st.push(['Wat gebeurt er?',o3(P.map(x=>x.v),SC.map(x=>x.v),s.v),s.v,1]);
+if(s.r)D.st.push(['Waar of wat?',o3(P.map(x=>x.r).filter(Boolean),SC.map(x=>x.r).filter(Boolean),s.r),s.r,1]);
 d7()}
 function d7(){const s=D.s,st=D.st[D.i];let h=`${hd()}<div class="big">${pic(s)}</div>`;
 if(st)h+=`<div class="say">${D.got.join(' ')||'…'}</div><p class="sub">${st[0]}</p><div class="opts">${st[1].map(x=>`<button class="opt" onclick="pk7(this,'${x}')">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
 else h+=`<div class="say">${sent(s)}</div>${s.pn?`<p class="sub">Met ${s.pn}: <b>${cap(s.pn)} ${s.v}${s.r?' '+s.r:''}.</b></p>`:''}<p class="fb">Goed zo!<br><button class="next" onclick="qi++;g7n()">Volgende →</button></p>`;
 $('#app').innerHTML=h}
 function pk7(b,x){const st=D.st[D.i];if(x===st[2]){if(st[3])D.got.push(x);D.i++;if(D.i>=D.st.length){addStar();const s=D.s;say(sent(s)+(s.pn?' '+cap(s.pn)+' '+s.v+(s.r?' '+s.r:'')+'.':''))}d7()}else{b.disabled=true;b.classList.add('no');$('#fb').textContent='Bijna! Kijk nog eens naar het plaatje.'}}
+/* 8: welk woord mist er? Niveau 1-2: het werkwoord ontbreekt. Niveau 3-5: een ander woord kan ook ontbreken. */
+const SKIP=['de','het','een','op','in','met','van','naar','zijn','haar','uit'];
+function g8(){q=shuffle(pool()).slice(0,6);qi=0;NX=g8n;g8n()}
+function g8n(){if(qi>=q.length)return done();const c=q[qi],ws=sent(c).replace('.','').split(' ');
+const cand=LVL<=2?[ws.indexOf(c.v)]:ws.map((w,i)=>i).filter(i=>i>=c.who.split(' ').length&&!SKIP.includes(ws[i].toLowerCase()));
+const gi=shuffle(cand)[0],ok=ws[gi],isV=ok===c.v;
+const words=a=>a.flatMap(s=>isV?[s.v]:sent(s).replace('.','').split(' ').slice(s.who.split(' ').length+1)).filter(w=>!SKIP.includes(w.toLowerCase()));
+const o=o3(words(pool()),words(SC),ok);
+$('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sentence">${ws.map((w,i)=>i===gi?'<span class="gap">&nbsp;?&nbsp;</span>':w).join(' ')}.</p><p class="sub">Welk woord mist er?</p><div class="opts">${o.map(x=>`<button class="opt" onclick="ans(this,${x===ok})">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`}
 $('#stars').textContent='⭐ '+stars;
 pickVoice();
-home();
+levels();
 </script>
 </body>
 </html>
