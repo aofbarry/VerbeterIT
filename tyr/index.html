@@ -227,7 +227,7 @@ $('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Zet d
 if(PL.length===W.length)chk()}
 function add(i){if(LOCK)return;PL.push(i);d6()}
 function rm(i){if(LOCK)return;PL=PL.filter(x=>x!==i);d6()}
-function chk(){const s=q[qi];if([s.r,...(s.ra||[])].map(r=>`${s.who} ${s.v}${r?' '+r:''}`).includes(PL.map(i=>W[i]).join(' '))){LOCK=true;say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
+function chk(){const s=q[qi];if([s.r,...(s.ra||[])].map(r=>`${s.who} ${s.v}${r?' '+r:''}`).includes(PL.map(i=>W[i]).join(' '))){LOCK=true;say(PL.map(i=>W[i]).join(' ')+'.');addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
 /* 7: stap voor stap */
 function g7(){q=shuffle(pool()).slice(0,5);qi=0;g7n()}
 function g7n(){if(qi>=q.length)return done();const s=q[qi],P=pool();D={s,got:[],i:0,st:[]};
