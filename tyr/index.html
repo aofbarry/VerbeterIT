@@ -162,7 +162,7 @@ $('#app').innerHTML=`<button class="back" onclick="home()">← Terug</button><di
 <h3>Ik voel me…</h3><div class="grid">${t(FEEL,'Ik voel me')}</div><h3>Ik wil…</h3><div class="grid">${t(WANT,'Ik wil')}</div>`}
 function speak(t){$('#say').textContent=t;say(t)}
 
-/* zinnen begrijpen en bouwen. p = emoji of pad naar eigen plaatje, bijv. 'img/meisje-school.png'. Het niveau volgt uit het aantal woorden van de zin. */
+/* zinnen begrijpen en bouwen. p = emoji of pad naar eigen plaatje, bijv. 'img/meisje-school.png'. ra = andere goede woordvolgordes voor 'Maak de zin'. Het niveau volgt uit het aantal woorden van de zin. */
 const SC=[
 /* niveau 1: 3 woorden */
 {p:'img/jongen-fiets.svg',who:'De jongen',pn:'hij',v:'fietst',r:''},
@@ -198,10 +198,10 @@ const SC=[
 /* niveau 5: 7 woorden of meer */
 {p:'img/jongen-blokken.svg',who:'De jongen',pn:'hij',v:'bouwt',r:'een toren van blokken'},
 {p:'img/kat-wol.svg',who:'De kat',pn:'',v:'speelt',r:'met een bol wol'},
-{p:'img/meisje-hond-park.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'met de hond in het park'},
+{p:'img/meisje-hond-park.svg',who:'Het meisje',pn:'zij',v:'loopt',r:'met de hond in het park',ra:['in het park met de hond']},
 {p:'img/jongen-plas.svg',who:'De jongen',pn:'hij',v:'springt',r:'in een plas water'},
-{p:'img/meisje-taart.svg',who:'Het meisje',pn:'zij',v:'blaast',r:'de kaarsjes op de taart uit'},
-{p:'img/jongen-zandkasteel.svg',who:'De jongen',pn:'hij',v:'bouwt',r:'een zandkasteel op het strand'}];
+{p:'img/meisje-taart.svg',who:'Het meisje',pn:'zij',v:'blaast',r:'de kaarsjes op de taart uit',ra:['op de taart de kaarsjes uit']},
+{p:'img/jongen-zandkasteel.svg',who:'De jongen',pn:'hij',v:'bouwt',r:'een zandkasteel op het strand',ra:['op het strand een zandkasteel']}];
 const sent=s=>`${s.who} ${s.v}${s.r?' '+s.r:''}.`;
 SC.forEach(s=>s.lv=lvOf(sent(s)));
 const pool=()=>SC.filter(s=>s.lv===LVL);
@@ -227,7 +227,7 @@ $('#app').innerHTML=`${hd()}<div class="big">${pic(c)}</div><p class="sub">Zet d
 if(PL.length===W.length)chk()}
 function add(i){if(LOCK)return;PL.push(i);d6()}
 function rm(i){if(LOCK)return;PL=PL.filter(x=>x!==i);d6()}
-function chk(){if(PL.map(i=>W[i]).join(' ')===W.join(' ')){LOCK=true;say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
+function chk(){const s=q[qi];if([s.r,...(s.ra||[])].map(r=>`${s.who} ${s.v}${r?' '+r:''}`).includes(PL.map(i=>W[i]).join(' '))){LOCK=true;say(sent(q[qi]));addStar();$('#fb').innerHTML='Goed zo! Je hebt een zin gemaakt.<br><button class="next" onclick="qi++;g6n()">Volgende →</button>'}else{$('#fb').innerHTML='Bijna! Kijk nog eens naar het plaatje.<br><button class="act alt" onclick="PL=[];d6()">Opnieuw proberen</button>'}}
 /* 7: stap voor stap */
 function g7(){q=shuffle(pool()).slice(0,5);qi=0;g7n()}
 function g7n(){if(qi>=q.length)return done();const s=q[qi],P=pool();D={s,got:[],i:0,st:[]};
